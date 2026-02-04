@@ -10,13 +10,13 @@ except ImportError:
 
 class ExhibitorApp(PluginConfig):
     default = True
-    name = "exhibitors"
-    verbose_name = _("Exhibitors")
+    name = "exhibition"
+    verbose_name = _("Exhibition")
 
     class EventyayPluginMeta:
-        name = _("Exhibitors")
+        name = _("Exhibition")
         author = "FOSSASIA"
-        description = _("This plugin enables to add and control exhibitors in eventyay")
+        description = _("This plugin enables to add and control exhibition in eventyay")
         visible = True
         featured = True
         version = __version__

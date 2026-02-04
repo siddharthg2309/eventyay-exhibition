@@ -1,7 +1,7 @@
 [project]
-name = "exhibitors"
+name = "exhibition"
 dynamic = ["version"]
-description = "Eventyay-tickets plugin to add and manage exhibitors"
+description = "Eventyay-tickets plugin to add and manage exhibition"
 readme = "README.rst"
 requires-python = ">=3.11"
 license = {file = "LICENSE"}
@@ -18,7 +18,7 @@ dependencies = [
 ]
 
 [project.entry-points."pretix.plugin"]
-exhibitors = "exhibitors:PretixPluginMeta"
+exhibition = "exhibition:PretixPluginMeta"
 
 [project.entry-points."distutils.commands"]
 build = "pretix_plugin_build.build:CustomBuild"
@@ -30,14 +30,15 @@ requires = [
 ]
 
 [project.urls]
-homepage = "https://github.com/fossasia/eventyay-tickets-exhibitors"
+homepage = "https://github.com/fossasia/eventyay-tickets-exhibition"
 
 [tool.setuptools]
 include-package-data = true
 
 [tool.setuptools.dynamic]
-version = {attr = "exhibitors.__version__"}
+version = {attr = "exhibition.__version__"}
 
 [tool.setuptools.packages.find]
-include = ["exhibitors*"]
+include = ["exhibition*"]
 namespaces = false
+
