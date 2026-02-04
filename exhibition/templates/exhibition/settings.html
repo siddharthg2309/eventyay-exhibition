@@ -3,6 +3,13 @@
 {% block title %}{% trans "Exhibition Settings" %}{% endblock %}
 
 {% block content %}
+{% trans "Your exhibition access code" as default_subject %}
+{% blocktrans asvar default_body %}Hello,
+Your exhibition ticketing account for {event} has been created.
+You can access data associated to your account here:
+{exhibition_login_url}
+Using the following access code: {exhibition_access_code}
+Best regards, Your {event} team{% endblocktrans %}
 <div class="container-fluid">
     <h1>{% trans "Exhibition Settings" %}</h1>
 
@@ -33,22 +40,19 @@
                     <!-- Optional fields -->
                     <div class="checkbox">
                         <label>
-                            <input type="checkbox" name="exhibition_access_voucher" value="attendee_company" {%
-                                if 'attendee_company' in settings.allowed_fields %}checked{% endif %}>
+                            <input type="checkbox" name="exhibition_access_voucher" value="attendee_company" {% if 'attendee_company' in settings.allowed_fields %}checked{% endif %}>
                             {% trans "Attendee Company" %}
                         </label>
                     </div>
                     <div class="checkbox">
                         <label>
-                            <input type="checkbox" name="exhibition_access_voucher" value="attendee_city" {%
-                                if 'attendee_city' in settings.allowed_fields %}checked{% endif %}>
+                            <input type="checkbox" name="exhibition_access_voucher" value="attendee_city" {% if 'attendee_city' in settings.allowed_fields %}checked{% endif %}>
                             {% trans "Attendee City" %}
                         </label>
                     </div>
                     <div class="checkbox">
                         <label>
-                            <input type="checkbox" name="exhibition_access_voucher" value="attendee_country" {%
-                                if 'attendee_country' in settings.allowed_fields %}checked{% endif %}>
+                            <input type="checkbox" name="exhibition_access_voucher" value="attendee_country" {% if 'attendee_country' in settings.allowed_fields %}checked{% endif %}>
                             {% trans "Attendee Country" %}
                         </label>
                     </div>
@@ -64,21 +68,14 @@
                 <label class="col-md-3 control-label">{% trans "Access code email subject" %}</label>
                 <div class="col-md-9">
                     <input type="text" name="exhibition_access_mail_subject" class="form-control"
-                        value="{% trans 'Your exhibition access code' %}">
+                        value="{{ settings.exhibitors_access_mail_subject|default:default_subject }}">
                 </div>
             </div>
 
             <div class="form-group">
                 <label class="col-md-3 control-label">{% trans "Access code email body" %}</label>
                 <div class="col-md-9">
-                    <textarea name="exhibition_access_mail_body" class="form-control" rows="5">
-                        {% trans "Hello," %}
-                        {% trans "Your exhibition ticketing account for {event} has been created." %}
-                        {% trans "You can access data associated to your account here:" %}
-                        {% trans "{exhibition_login_url}" %}
-                        {% trans "Using the following access code: {exhibition_access_code}" %}
-                        {% trans "Best regards, Your {event} team" %}
-                    </textarea>
+                    <textarea name="exhibition_access_mail_body" class="form-control" rows="5">{{ settings.exhibitors_access_mail_body|default:default_body }}</textarea>
                 </div>
             </div>
         </fieldset>

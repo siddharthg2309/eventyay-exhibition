@@ -4,44 +4,40 @@ from django.utils.translation import gettext_lazy as _
 from eventyay.control.signals import nav_event, nav_event_settings
 
 
-@receiver(nav_event, dispatch_uid="exhibition_nav")
+@receiver(nav_event, dispatch_uid='exhibition_nav')
 def control_nav_import(sender, request=None, **kwargs):
     url = resolve(request.path_info)
     return [
         {
-            "label": _("Exhibition"),
-            "url": reverse(
-                "plugins:exhibition:info",
+            'label': _('Exhibition'),
+            'url': reverse(
+                'plugins:exhibition:info',
                 kwargs={
-                    "event": request.event.slug,
-                    "organizer": request.event.organizer.slug,
-                },
+                    'event': request.event.slug,
+                    'organizer': request.event.organizer.slug,
+                }
             ),
-            "active": url.namespace == "plugins:exhibition"
-            and url.url_name != "settings",
-            "icon": "map-pin",
+            'active': url.namespace == 'plugins:exhibition' and url.url_name != 'settings',
+            'icon': 'map-pin',
         }
     ]
 
 
-@receiver(nav_event_settings, dispatch_uid="exhibition_nav_settings")
+@receiver(nav_event_settings, dispatch_uid='exhibition_nav_settings')
 def navbar_info(sender, request, **kwargs):
     url = resolve(request.path_info)
     if not request.user.has_event_permission(
-        request.organizer, request.event, "can_change_event_settings", request=request
+        request.organizer, request.event, 'can_change_event_settings', request=request
     ):
         return []
-    return [
-        {
-            "label": "Exhibition",
-            "url": reverse(
-                "plugins:exhibition:settings",
-                kwargs={
-                    "event": request.event.slug,
-                    "organizer": request.organizer.slug,
-                },
-            ),
-            "active": url.namespace == "plugins:exhibition"
-            and url.url_name == "settings",
-        }
-    ]
+    return [{
+        'label': 'Exhibition',
+        'url': reverse(
+            'plugins:exhibition:settings',
+            kwargs={
+                'event': request.event.slug,
+                'organizer': request.organizer.slug,
+            }
+        ),
+        'active': url.namespace == 'plugins:exhibition' and url.url_name == 'settings',
+    }]

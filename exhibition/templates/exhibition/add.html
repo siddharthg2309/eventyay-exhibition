@@ -2,11 +2,11 @@
 {% load i18n %}
 {% load bootstrap3 %}
 {% block title %}
-{% if action == 'edit' %}
-{% trans "Edit Exhibition" %}
-{% else %}
-{% trans "Add Exhibition" %}
-{% endif %}
+    {% if action == 'edit' %}
+        {% trans "Edit Exhibition" %}
+    {% else %}
+        {% trans "Add Exhibition" %}
+    {% endif %}
 {% endblock %}
 
 {% block content %}
@@ -15,9 +15,9 @@
         <div class="navigation-title">
             <h1>
                 {% if action == 'edit' %}
-                {% trans "Edit Exhibition" %}
+                    {% trans "Edit Exhibition" %}
                 {% else %}
-                {% trans "Add Exhibition" %}
+                    {% trans "Add Exhibition" %}
                 {% endif %}
             </h1>
         </div>
@@ -56,13 +56,13 @@
     <div class="form-group submit-group">
         <button type="submit" class="btn btn-primary btn-save">
             {% if action == 'edit' %}
-            {% trans "Save changes" %}
+                {% trans "Save changes" %}
             {% else %}
-            {% trans "Save" %}
+                {% trans "Save" %}
             {% endif %}
         </button>
         <a class="btn btn-default btn-lg"
-            href="{% url 'plugins:exhibition:info' organizer=request.event.organizer.slug event=request.event.slug %}">
+           href="{% url 'plugins:exhibition:info' organizer=request.event.organizer.slug event=request.event.slug %}">
             {% trans "Cancel" %}
         </a>
     </div>

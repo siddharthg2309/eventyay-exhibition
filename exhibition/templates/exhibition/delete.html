@@ -1,5 +1,5 @@
 {% extends "pretixcontrol/event/base.html" %}
-{% load i18n %}
+{% load i18n %} 
 {% block content %}
 <h1>{% trans "Delete Exhibition" %}</h1>
 
@@ -11,8 +11,10 @@
   {% csrf_token %}
   <div class="form-actions">
     <button type="submit" class="btn btn-danger">{% trans "Delete" %}</button>
-    <a class="btn btn-default"
-      href="{% url 'plugins:exhibition:info' organizer=request.event.organizer.slug event=request.event.slug %}">
+    <a
+      class="btn btn-default"
+      href="{% url 'plugins:exhibition:info' organizer=request.event.organizer.slug event=request.event.slug %}"
+    >
       {% trans "Cancel" %}
     </a>
   </div>
