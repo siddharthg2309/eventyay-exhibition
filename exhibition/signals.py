@@ -9,7 +9,7 @@ def control_nav_import(sender, request=None, **kwargs):
     url = resolve(request.path_info)
     return [
         {
-            'label': _('Exhibition'),
+            'label': _('Exhibitors'),
             'url': reverse(
                 'plugins:exhibition:info',
                 kwargs={
@@ -31,7 +31,7 @@ def navbar_info(sender, request, **kwargs):
     ):
         return []
     return [{
-        'label': 'Exhibition',
+        'label': 'Exhibitors',
         'url': reverse(
             'plugins:exhibition:settings',
             kwargs={

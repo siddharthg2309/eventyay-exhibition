@@ -67,11 +67,11 @@ class ExhibitorInfoForm(I18nModelForm):
             'lead_scanning_scope_by_device',
         ]
         labels = {
-            'name': _('Exhibition name'),
-            'description': _('Exhibition description'),
+            'name': _('Exhibitor name'),
+            'description': _('Exhibitor description'),
             'email': _('Contact email'),
-            'logo': _('Exhibition logo'),
-            'url': _('Exhibition URL'),
+            'logo': _('Exhibitor logo'),
+            'url': _('Exhibitor URL'),
             'booth_name': _('Booth name'),
             'lead_scanning_enabled': _('Allow lead scanning'),
         }

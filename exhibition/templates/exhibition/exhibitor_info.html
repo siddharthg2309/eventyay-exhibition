@@ -1,26 +1,26 @@
 {% extends "pretixcontrol/event/base.html" %}
 {% load i18n %}
-{% block title %}{% trans "Exhibition" %}{% endblock %}
+{% block title %}{% trans "Exhibitors" %}{% endblock %}
 {% block content %}
-    <h1>{% trans "Exhibition" %}</h1>
+    <h1>{% trans "Exhibitors" %}</h1>
     {% if exhibition|length == 0 %}
         <div class="empty-collection">
             <p>
                 {% blocktrans trimmed %}
-                    You don't have any exhibition items yet.
+                    You don't have any exhibitors yet.
                 {% endblocktrans %}
             </p>
 
             {% if "can_change_event_settings" in request.eventpermset %}
                 <a href="{% url "plugins:exhibition:add" organizer=request.event.organizer.slug event=request.event.slug %}"
-                        class="btn btn-primary btn-lg"><i class="fa fa-plus"></i> {% trans "Add Exhibition" %}
+                        class="btn btn-primary btn-lg"><i class="fa fa-plus"></i> {% trans "Add Exhibitor" %}
                 </a>
             {% endif %}
         </div>
     {% else %}
         <p>
             {% if "can_change_event_settings" in request.eventpermset %}
-                <a href="{% url "plugins:exhibition:add" organizer=request.event.organizer.slug event=request.event.slug %}" class="btn btn-default"><i class="fa fa-plus"></i> {% trans "Add Exhibition" %}
+                <a href="{% url "plugins:exhibition:add" organizer=request.event.organizer.slug event=request.event.slug %}" class="btn btn-default"><i class="fa fa-plus"></i> {% trans "Add Exhibitor" %}
                 </a>
             {% endif %}
         </p>
